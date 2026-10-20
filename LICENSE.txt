@@ -1,0 +1,9 @@
+Copyright (c) 2026 Kiana Heuser, Finn Rensinghoff.
+Alle Rechte vorbehalten / All rights reserved.
+
+Dieses Repository und alle darin enthaltenen Inhalte (Texte, Skripte, Praesentationen,
+Abbildungen und Datenanalysen) sind Teil einer akademischen Pruefungsleistung.
+
+Eine Vervielfaeltigung, Weitergabe, Veroeffentlichung oder Nutzung der Inhalte
+- ganz oder in Teilen - ohne vorherige schriftliche Zustimmung der Urheber
+ist nicht gestattet.

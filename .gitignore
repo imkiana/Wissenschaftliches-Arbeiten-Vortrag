@@ -1,0 +1,59 @@
+# ==============================================================================
+# Gitignore: Wissenschaftliches Arbeiten (LaTeX, R, Windows, VS Code)
+# ==============================================================================
+
+# --- LaTeX Hilfs- und temporaere Build-Dateien ---
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.ist
+*.log
+*.nav
+*.out
+*.pdfsync
+*.ps
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.upa
+*.upb
+_minted*
+
+# --- R & RStudio Artefakte ---
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj.user
+*_cache/
+*_files/
+
+# --- Betriebssystem & IDEs ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+.idea/
+*.swp
+*~
+
+# --- Sensible Daten & Umgebungsvariablen ---
+.env
+*.secret
+credentials.*
