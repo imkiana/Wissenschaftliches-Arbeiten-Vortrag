@@ -36,8 +36,8 @@
 \useinnertheme{rectangles}
 \setbeamertemplate{title page}[default]
 \setbeamertemplate{sections/subsections in toc}[square]
-\setbeamertemplate{itemize item}{\scriptsize\raisebox{1pt}{$\blacktriangleright$}}
-\setbeamertemplate{itemize subitem}{\tiny\raisebox{1.5pt}{$-$}}
+\setbeamertemplate{itemize item}[square]
+\setbeamertemplate{itemize subitem}[square]
 
 % Fusszeile ohne Hyperlinks
 \makeatletter
@@ -76,13 +76,124 @@
 
 \section{Daten \& Datenqualität}
 \begin{frame}{Daten \& Datenqualität}
+    % 1. Dänemark
+    % aktuell fehlt hier noch die info bzgl. wie viel bereits gestorben waren
+    % und wie damit umgegangen wurde.
+    \begin{columns}[c]
+        \begin{column}{0.06\textwidth}\end{column}
+        \begin{column}{0.22\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/denmark_w3.png}
+        \end{column}
+        \begin{column}{0.68\textwidth}
+            \textbf{\large Dänemark}\par
+            \begin{itemize}
+                \item Grundgesamtheit: 1.371.003 Personen
+                \item Beobachtungszeitraum: 1968 bis 1998
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \vspace{0.2em}
+
+    % 2. Österreich
+    \begin{columns}[c]
+        \begin{column}{0.06\textwidth}\end{column}
+        \begin{column}{0.22\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/austria_w3.png}
+        \end{column}
+        \begin{column}{0.68\textwidth}
+            \textbf{\large Österreich}\par
+            \begin{itemize}
+                \item Datensatz: 681.677 Personen
+                \item Sterbezeitraum: 1988 bis 1996.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \vspace{0.2em}
+
+    % 3. Australien
+    \begin{columns}[c]
+        \begin{column}{0.06\textwidth}\end{column}
+        \begin{column}{0.22\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/australia_w3.png}
+        \end{column}
+        \begin{column}{0.68\textwidth}
+            \textbf{\large Australien}\par
+            \begin{itemize}
+                \item Datensatz: 219.820 Personen \\
+                weitere 43.074 Migranten aus Großbritannien
+                \item Sterbezeitraum: 1993 bis 1997.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vfill
+    \begin{flushleft}
+        \hspace*{0.06\textwidth}\tiny\textcolor{gray}{Karten: \cite{tubs2011denmark}, \cite{tubs2011austria}, \cite{tubs2011australia}}
+    \end{flushleft}
 \end{frame}
 
 \section{Hypothesen \& Ausschluss}
-\begin{frame}{Hypothesen im Test}
+\begin{frame}{Hypothesen \& Ausschluss}
+    \begin{columns}[c]
+        \begin{column}{0.03\textwidth}\end{column}
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/fig2_a_labeled.png}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \textbf{\large 1. Sterblichkeitsphasen}\par
+            \vspace{0.4em}
+            \begin{itemize}
+                \item Entsteht der Unterschied in der Lebenserwartung nur als statistisches Artefakt, weil die Menschen gehäuft im Winter sterben?
+                \vspace{0.4em}
+                \item Die Frühjahrsgeborenen sterben in jedem einzelnen Monat häufiger als die Herbstgeborenen.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.03\textwidth}\end{column}
+    \end{columns}
 \end{frame}
 
-\begin{frame}{Warum die Hypothesen scheitern}
+\begin{frame}{Hypothesen \& Ausschluss}
+    \begin{columns}[c]
+        \begin{column}{0.03\textwidth}\end{column}
+        \begin{column}{0.44\textwidth}
+            \textbf{\large 2. soziale Unterschiede}\par
+            \vspace{0.4em}
+            \begin{itemize}
+                \item 
+                \vspace{0.4em}
+                \item 
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/fig2_b_labeled.png}
+        \end{column}
+        \begin{column}{0.03\textwidth}\end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Hypothesen \& Ausschluss}
+    \begin{columns}[c]
+        \begin{column}{0.03\textwidth}\end{column}
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{figures/fig2_c_labeled.png}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \textbf{\large 3. vorgeburtliche Schwächung}\par
+            \vspace{0.4em}
+            \begin{itemize}
+                \item 
+                \vspace{0.4em}
+                \item 
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.03\textwidth}\end{column}
+    \end{columns}
 \end{frame}
 
 \section{Ergebnis \& Fazit}
@@ -90,8 +201,9 @@
 \end{frame}
 
 \section*{Literatur}
+\bibliographystyle{apalike}
 \begin{frame}{Literatur}
-    \bibliographystyle{apalike}
+    \footnotesize
     \bibliography{references}
 \end{frame}
 
