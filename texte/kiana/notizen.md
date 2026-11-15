@@ -42,7 +42,7 @@ Quelle: Doblhammer & Vaupel (2001), *Lifespan depends on month of birth* (PNAS)
 ---
 
 ## 4. Spickzettel & Notizen zu den Hypothesen-Plots (Abschnitt 3: Figure 2A, 2B, 2C)
-*Aus den Plots entfernte Erläuterungen – ideal als Stichpunkte für den mündlichen Vortrag oder eigene Folien-Bullets:*
+*Aus den Plots entfernte Erläuterungen, ideal als Stichpunkte für den mündlichen Vortrag oder eigene Folien-Bullets:*
 
 ### Folie 5: Figure 2A – Zerlegung in 3 Effekte (Sterblichkeitsphasen)
 - **Sterbemonat (Periodeneffekt, pink):**
