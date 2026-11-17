@@ -101,3 +101,44 @@
 - es lässt sich kein Unterschied in dem monatlichen Muster zwischen Männern und Frauen feststellen 
 - es existieren keine signifikanten Unterschiede in der Lebenserwartung, bei den Monaten November-Januar und März-Mai, zwischen Dänen und Österreichern im Vergleich zu geborenen Briten, welche in Australien gestorben sind 
 - es existieren deutlichere Schwankungen bei Australiern, welche in Großbritannien geboren sind, liegt jedoch wahrscheinlich nur daran, dass die betreffende Bevölkerungsgruppe sehr klein ist
+
+
+## Resultate der einzelnen Hypothesen
+
+### 1. Hypothese
+- Analyse anhand der dänischen Daten, da diese eine gleichzeitige Modellierung von Kohorten- und Periodeneffekten ermöglichen 
+- Geburtskohorten nach Geburtsjahr und Geburtsmonat wurden gebildet und dann wurden Abweichungen ihrer monatlichen Sterberaten von ihrer jährlichen Sterberaten gebildet
+- **Ergebnisse:** die Sterblichkeit nimmt in einem Zeitraum von 12 Monaten um 10% zu
+  - im Januar am höchsten und im August am niedrigsten 
+  - **Männer:** etwa 17.6% Unterschied
+  - **Frauen:** etwa 13.9% Unterschied
+- **maximaler Unterschied:**
+  - **Männer:** 5.3%
+  - **Frauen:**  4.5%
+- alle Faktoren beeinflussen die Sterblichkeit, jedoch beeinflussen sie sich nicht untereinander
+
+ ### 2. Hypothese
+ - Auswertung anhand der Daten von Österreich und Dänemark
+ - die Geburten sind saisonal über das Jahr verteilt
+   - sowohl soziale, als auch biologische Faktoren beeinflussen diese Saisonalität
+   - die Saisonalität kann sich von den verschiedenen sozialen Gruppen unterscheiden
+     - soziale Gruppen haben das Bildungsniveau als Indikator
+ - Grundlage ist die Volkszählung von 1991 in Österreich
+ - **Ergebnisse:** der Frühjahrsspitzenwert ist bei Erwachsenen mit hohem oder mittlerem Bildungsstand stärker auusgeprägt
+ - Personen Grundbildung sind bei den Herbst geborenen unterrepräsentiert
+ - zu einem ähnlichen Ergebnis kommt eine 10% Stichprobe Volkszählung aus dem Jahr 1971 unter Erwerbstätigen in Großbritannien
+   - Angestellte wurde eher im Frühjahr geboren und Arbeiter tendenziell im Herbst oder Winter
+
+
+ ### 3. und 4. Hypothese
+ - dänische Daten aus dem Jahr 1911 bis 1915 wurden zur Analyse der saisonalen Sterblichkeit von Säuglingen benutzt
+ - im Juni geborene Säuglinge sind am stärksten gefährdet
+ - die Sterblichkeitsrate im ersten Lebensjahr ist im Juni um 32% höher, als im Januar
+ - Studien für die Schweiz und Österreich zeigen ein ähnliches Muster
+ - eine signifikante negative Korrelation zwischen der Sterbewahrscheinlichkeit im ersten Lebensjahr und der nach dem 50. Lebensjahr würde die 3. Hypothese bestätigen
+ - ist die Korrelation signifikant positiv, dann bestätigt das die 4. Hypothese
+ - es zeigt sich, dass der Zusammenhang zwischen dem Geburtsmonat und der Lebenserwartung auf pränatale und frühpostnatale Faktoren zurückzuführen ist
+
+
+
+
