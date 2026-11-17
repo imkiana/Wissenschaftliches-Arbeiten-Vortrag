@@ -41,78 +41,58 @@ Quelle: Doblhammer & Vaupel (2001), *Lifespan depends on month of birth* (PNAS)
 
 ---
 
-## 4. Spickzettel & Notizen zu den Hypothesen-Plots (Abschnitt 3: Figure 2A, 2B, 2C)
-*Aus den Plots entfernte Erläuterungen, ideal als Stichpunkte für den mündlichen Vortrag oder eigene Folien-Bullets:*
+## 4. Spickzettel & Notizen zu den Hypothesen-Plots (Abschnitt 3: Figure 2A, 3, 4)
+*Strukturierte Erläuterungen und Kernaussagen für den mündlichen Vortrag und Nachfragen:*
 
-### Folie 5: Figure 2A – Zerlegung in 3 Effekte (Sterblichkeitsphasen)
+### Folie 5: Figure 2A – Zerlegung in 3 Effekte (1. Sterblichkeitsphasen)
+- **Hintergrund:** Prüft, ob der Unterschied in der Lebenserwartung nur ein statistisches Artefakt aus dem Zusammenspiel von Wintersterblichkeit und Alterung ist.
 - **Sterbemonat (Periodeneffekt, pink):**
-  - Saisonaler Winter-Peak: Deutliche Winter-Übersterblichkeit (Höchstwert Januar/Februar, Tiefstwert im Hochsommer/August).
+  - Saisonaler Winter-Peak: Deutliche Übersterblichkeit im Winter (Höchstwert Januar/Februar, Tiefstwert im August; Schwankung ca. 14–18 %).
 - **Alter im Jahr (Alterseffekt / Age in months, grün):**
-  - Kontinuierliche Alterung: Die Sterberate steigt um ca. +10 % pro zusätzlichem Lebensjahr.
+  - Kontinuierliche Alterung: Die Sterberate steigt um ca. +10 % pro Lebensjahr.
 - **Geburtsmonat (Kohorteneffekt, blau):**
-  - Frühjahr hoch, Herbst tief: Unabhängig von Saison und Alter haben Frühjahrsgeborene eine höhere Grundsterblichkeit als Herbstgeborene.
-- **Kernaussage des Modells:**
-  - Die drei Effekte wirken unabhängig voneinander.
-  - Das Muster ist bei beiden Geschlechtern identisch: durchgezogene Linien = Frauen, gestrichelte Linien = Männer.
+  - Frühjahr hoch, Herbst tief: Unabhängig von Saison und Alter haben Frühjahrsgeborene eine ca. 5 % höhere Grundsterblichkeit als Herbstgeborene.
+- **Kernaussage / Fazit:**
+  - Die drei Faktoren wirken unabhängig voneinander (multivariates Regressionsmodell).
+  - Das Muster ist bei Frauen (durchgezogen) und Männern (gestrichelt) identisch.
+  - $\rightarrow$ Hypothese 1 ist widerlegt: Es handelt sich um keinen Recheneffekt der Wintersterblichkeit.
 
-### Folie 6: Figure 2B – Altersverlauf 70 bis 85 Jahre (Konstanz der Differenz)
-- **Vergleichsgruppen:**
-  - Juni-Geborene (Frühjahr, pink) vs. Dezember-Geborene (Herbst, blau).
-  - Juni-Geborene weisen eine dauerhaft höhere Sterberate auf.
-- **Altersverlauf 70 bis 85 Jahre:**
-  - Der relative Abstand zwischen den beiden Geburtsmonats-Kohorten bleibt über das gesamte untersuchte Alter (70 bis 85 Jahre) konstant parallel.
-  - Es gibt keinen „Aufholeffekt“ oder Konvergenz im hohen Alter – der Nachteil der Frühjahrsgeborenen bleibt lebenslang bestehen.
-- **Kurventypen in der Studie:**
-  - Dicke Linien = Gefitteter Trend (Gompertz-Modell).
-  - Dünne Linien = Monatliche Rohdaten.
+### Folie 6: Figure 3 – Soziale Unterschiede (2. Soziale Schichten in Österreich)
+- **Hintergrund:** Prüft, ob wohlhabendere/gebildetere Mütter ihre Kinder bevorzugt im Herbst gebären und der Vorteil daher rein sozial/ökonomisch bedingt ist.
+- **Linke Achse – Saisonalität der Geburten nach Bildungsgrad:**
+  - **Hohe Bildung (pink, Matura / Hochschule):** Deutlicher Geburtenpeak im Frühjahr (+3,3 % im März–Mai), Tiefstwert im Oktober (−4,9 %).
+  - **Mittlere Bildung (grün, Lehre / Berufsbildung):** Ebenfalls Peak im Frühjahr (+1,3 %), Tief im Herbst.
+  - **Basisausbildung (orange, Pflichtschule):** Tief im Frühjahr (−1,3 %), Geburtenpeak im Herbst (+1,9 % im Oktober).
+- **Rechte Achse – Tatsächliche Lebensspanne (blaue Kurve):**
+  - Zeigt die reale Abweichung der Lebenserwartung ab 50 nach Geburtsmonat (Tief im Mai bei −0,35 Jahren, Peak im Oktober bei +0,37 Jahren).
+- **Das Paradoxon & die Widerlegung:**
+  - Mütter mit höherer Bildung bekommen ihre Kinder überproportional im **Frühjahr** – aber genau diese Frühlingsgeborenen sterben im Alter früher!
+  - Korrelation zwischen hoher Bildung und Lebenserwartung: **$r = -0{,}93$ ($P < 0{,}001$)**!
+  - $\rightarrow$ Hypothese 2 ist widerlegt: Der biologische Geburtsmonatseffekt setzt sich sogar *gegen* den sozialen Privileg-Vorteil der Frühlingsgeborenen durch.
 
-### Folie 7: Figure 2C – Sterblichkeitsverlauf im Lebensjahr (Saisonale Interaktion)
-- **Mortalitätsverlauf im individuellen Lebensjahr:**
-  - X-Achse: 0 bis 11 Monate nach dem letzten Geburtstag.
-- **Vergleich der Kohorten:**
-  - **März-Geborene (gestrichelt blau):** Frühjahrs-Kohorte.
-  - **Dezember-Geborene (durchgezogen blau):** Herbst-Kohorte – Tiefstwert im Sommer (ca. Lebensmonat 8).
-  - **Juni-Geborene (durchgezogen pink):** Frühjahrs-/Sommer-Kohorte – Höchstwert im Winter (Lebensmonate 6–8).
-  - **September-Geborene (gestrichelt pink):** Herbst-Kohorte.
-- **Kernaussage zur Interaktion:**
-  - Der saisonale Winter-Peak verschiebt den Sterbegipfel je nach Geburtsmonat in völlig unterschiedliche Lebensmonate nach dem Geburtstag.
-  - Das belegt: Der saisonale Sterbezeitpunkt (Winter) überlagert den individuellen Lebensmonat, erzeugt aber nicht den dauerhaften Lebenszeit-Unterschied.
+### Folie 7: Figure 4 – Säuglings- vs. Alterssterblichkeit (3. Selektion vs. Schwächung)
+- **Hintergrund:** Unterscheidet zwischen zwei gegensätzlichen biologischen Mechanismen:
+  - *Hypothese 3 (Selektion im Säuglingsalter / "Survival of the Fittest"):* Wenn widrige Bedingungen im ersten Lebensjahr schwache Babys wegtöten, müssten die Überlebenden robuster sein $\rightarrow$ erfordert eine **negative Korrelation**.
+  - *Hypothese 4 (Vorgeburtliche Schwächung / Barker-Hypothese):* Dieselben Umweltfaktoren (Mangelernährung der Mutter im Winter/Frühjahr, intrauterine Infektionen) schädigen Säuglinge und prägen die Überlebenden lebenslang geschwächt $\rightarrow$ erfordert eine **positive Korrelation**.
+- **Die Kurven (Dänemark):**
+  - **Grüne Kurve (linke Achse):** Standardisierte Säuglingssterblichkeit im 1. Lebensjahr (Kohorten 1911–1915). Massiver Peak bei Juni-Geborenen (+32 % ggü. Januar).
+  - **Blaue Kurve (rechte Achse):** Standardisierte Sterberate im Alter 50+. Peak ebenfalls im Mai/Juni (+3,5 % ggü. Januar).
+- **Das Ergebnis:**
+  - Beide Kurven verlaufen nahezu deckungsgleich im Gleichschritt.
+  - Hochgradig signifikante positive Korrelation: **$r = +0{,}87$ ($P < 0{,}0001$)**!
+  - $\rightarrow$ Hypothese 3 (Selektion) ist klar widerlegt: Hohe Säuglingssterblichkeit hinterlässt keine „robusteren“ Überlebenden.
+  - $\rightarrow$ Hypothese 4 (vorgeburtliche / frühkindliche Schwächung) wird empirisch bestätigt.
 
 ---
 
-## 4. Spickzettel & Notizen zu den Hypothesen-Plots (Abschnitt 3: Figure 2A, 2B, 2C)
-*Aus den Plots entfernte Erläuterungen – ideal als Stichpunkte für den mündlichen Vortrag oder eigene Folien-Bullets:*
+## 5. Zusatzwissen für Publikumsfragen (Figure 2B & Figure 2C)
 
-### Folie 5: Figure 2A – Zerlegung in 3 Effekte (Sterblichkeitsphasen)
-- **Sterbemonat (Periodeneffekt, pink):**
-  - Saisonaler Winter-Peak: Deutliche Winter-Übersterblichkeit (Höchstwert Januar/Februar, Tiefstwert im Hochsommer/August).
-- **Alter im Jahr (Alterseffekt / Age in months, grün):**
-  - Kontinuierliche Alterung: Die Sterberate steigt um ca. +10 % pro zusätzlichem Lebensjahr.
-- **Geburtsmonat (Kohorteneffekt, blau):**
-  - Frühjahr hoch, Herbst tief: Unabhängig von Saison und Alter haben Frühjahrsgeborene eine höhere Grundsterblichkeit als Herbstgeborene.
-- **Kernaussage des Modells:**
-  - Die drei Effekte wirken unabhängig voneinander.
-  - Das Muster ist bei beiden Geschlechtern identisch: durchgezogene Linien = Frauen, gestrichelte Linien = Männer.
+### Figure 2B – Gompertz-Trajektorien im Alter 70 bis 85 Jahre (Parallelität)
+- **Befund:** Zeigt monatliche Sterberaten für Juni- (pink) und Dezember-Frauen (blau).
+- **Kernaussage:** Die monatlichen Raten schwanken zwar saisonal, verlaufen aber entlang zweier **streng paralleler exponentieller Kurven** (Gompertz-Modell).
+- **Bedeutung:** Es gibt bis ins höchste Alter (85) **keinerlei Konvergenz oder Annäherung**. Das beweist, dass der Unterschied lebenslang stabil bleibt und nicht auf selektivem Vorversterben beruht.
 
-### Folie 6: Figure 2B – Altersverlauf 70 bis 85 Jahre (Konstanz der Differenz)
-- **Vergleichsgruppen:**
-  - Juni-Geborene (Frühjahr, pink) vs. Dezember-Geborene (Herbst, blau).
-  - Juni-Geborene weisen eine dauerhaft höhere Sterberate auf.
-- **Altersverlauf 70 bis 85 Jahre:**
-  - Der relative Abstand zwischen den beiden Geburtsmonats-Kohorten bleibt über das gesamte untersuchte Alter (70 bis 85 Jahre) konstant parallel.
-  - Es gibt keinen „Aufholeffekt“ oder Konvergenz im hohen Alter – der Nachteil der Frühjahrsgeborenen bleibt lebenslang bestehen.
-- **Kurventypen in der Studie:**
-  - Dicke Linien = Gefitteter Trend (Gompertz-Modell).
-  - Dünne Linien = Monatliche Rohdaten.
-
-### Folie 7: Figure 2C – Sterblichkeitsverlauf im Lebensjahr (Saisonale Interaktion)
-- **Mortalitätsverlauf im individuellen Lebensjahr:**
-  - X-Achse: 0 bis 11 Monate nach dem letzten Geburtstag.
-- **Vergleich der Kohorten:**
-  - **März-Geborene (gestrichelt blau):** Frühjahrs-Kohorte.
-  - **Dezember-Geborene (durchgezogen blau):** Herbst-Kohorte – Tiefstwert im Sommer (ca. Lebensmonat 8).
-  - **Juni-Geborene (durchgezogen pink):** Frühjahrs-/Sommer-Kohorte – Höchstwert im Winter (Lebensmonate 6–8).
-  - **September-Geborene (gestrichelt pink):** Herbst-Kohorte.
-- **Kernaussage zur Interaktion:**
-  - Der saisonale Winter-Peak verschiebt den Sterbegipfel je nach Geburtsmonat in völlig unterschiedliche Lebensmonate nach dem Geburtstag.
-  - Das belegt: Der saisonale Sterbezeitpunkt (Winter) überlagert den individuellen Lebensmonat, erzeugt aber nicht den dauerhaften Lebenszeit-Unterschied.
+### Figure 2C – Sterblichkeitsverlauf im Lebensjahr ab Geburtstag (12-Monats-Ausgleich)
+- **Befund:** Modelliert den Sterblichkeitsverlauf in den 0 bis 11 Monaten nach dem Geburtstag für März, Juni, September und Dezember.
+- **Kernaussage:** Zwar schlägt der saisonale Winter-Peak bei März-Geborenen erst 9–10 Monate nach dem Geburtstag zu und bei Dezember-Geborenen sofort – aber **über die vollen 12 Monate eines Lebensjahres gleichen sich die saisonalen Effekte fast vollständig aus**.
+- **Bedeutung:** Der Geburtstagseffekt ist kein Rechenfehler durch ungleiche Verteilung der Todesfälle über das Lebensjahr.
