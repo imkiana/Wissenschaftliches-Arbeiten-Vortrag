@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.8cm, top=1.5cm, bottom=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+% TU-Dortmund-Farben wie in main.tex
+\definecolor{TUGruenDunkel}{RGB}{99, 154, 0}
+\definecolor{TUGrau}{RGB}{50, 50, 50}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\captionsetup{font=small, labelfont=bf, justification=raggedright, singlelinecheck=false, hypcap=false}
+
+% Fußzeile passend zu main.tex
+\makeatletter
+\def\ps@handout{%
+	\def\@oddhead{}%
+	\def\@evenhead{}%
+	\def\@oddfoot{%
+		\vbox{\hsize=\textwidth
+			{\color{TUGrau!30}\hrule height 0.4pt}\vspace{3pt}%
+			\hbox to \textwidth{\footnotesize\color{TUGrau}%
+				Heuser \& Rensinghoff\hfill
+				Lifespan depends on month of birth\hfill
+				\thepage\ / \pageref*{handout:lastpage}%
+			}%
+		}%
+	}%
+	\let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{handout}
+
+\newcommand{\handoutsection}[1]{%
+	\vspace{0.6em}%
+	{\large\bfseries\color{TUGrau}#1}\par\vspace{0.15em}%
+}
+
+\begin{document}
+\thispagestyle{handout}
+
+% Titelkopf angelehnt an Folie 1
+{\LARGE\bfseries\color{TUGrau}Lifespan depends on month of birth}\\[0.2em]
+{\normalsize Doblhammer \& Vaupel (2001), \textit{PNAS} 98(5), 2934--2939}\\[0.15em]
+{\small\color{TUGrau}Kiana Heuser \& Finn Rensinghoff \quad$\cdot$\quad TU Dortmund \quad$\cdot$\quad 01.~Dezember 2026}\\[0.35em]
+{\color{TUGruenDunkel}\rule{\textwidth}{1.5pt}}
+
+\handoutsection{1. Daten \& Datenqualität (Folien 3--5)}
+
+\begin{itemize}
+	\setlength{\itemsep}{0.15em}
+	\item Dänemark: Beobachtung vom 01.04.1968 bis KW 32/1998 ($1.176.383$ verstorben, $192.626$ lebend); Left Truncation wird berücksichtigt, indem Personen erst ab ihrem Alter am Stichtag in die Occurrence-Exposure-Matrizen der Altersklassen $[x, x+1)$ eingehen.
+	\item Österreich und Australien: Auswertung exakter Geburts- und Sterbetage aus Sterbeurkunden ab 50 Jahren; britische Migranten in Australien als Kontrollgruppe zur Nordhalbkugel.
+\end{itemize}
+
+\handoutsection{2. Hypothesen \& Ausschluss (Folien 6--9)}
+
+\textbf{1. Sterblichkeitsphasen (Folie 6)}
+\begin{itemize}
+	\setlength{\itemsep}{0.1em}
+	\item Alterseffekt: Sterblichkeit steigt um ca. $+10\,\%$ pro Lebensjahr.
+	\item Periodeneffekt (Sterbemonat): Maximum im Jan./Feb., Minimum im August (ca. $17{,}6\,\%$ bei Männern, ca. $13{,}9\,\%$ bei Frauen).
+	\item Kohorteneffekt (Geburtsmonat): ca. $5{,}3\,\%$ bei Männern und ca. $4{,}5\,\%$ bei Frauen; Verlauf bei beiden Geschlechtern gleich.
+\end{itemize}
+
+\vspace{0.25em}
+\begin{center}
+	\includegraphics[width=0.92\textwidth]{figures/fig2_a_labeled.png}
+	\captionof{figure}{Abweichung der monatlichen von den jährlichen Sterberaten nach Alter in Monaten, Sterbemonat, Geburtsmonat und Geschlecht in Dänemark (modifiziert nach \cite{doblhammer2001lifespan}, Fig.\,2A).}
+\end{center}
+
+\newpage
+
+\textbf{2. Soziale Unterschiede (Folie 7)}
+\begin{itemize}
+	\setlength{\itemsep}{0.15em}
+	\item Datengrundlage: Österreichische Volkszählung 1991.
+	\item Höhere Bildung zeigt ein Geburtenmaximum im Frühjahr ($+3{,}3\,\%$) und ein Tief im Oktober ($-4{,}9\,\%$), während die Lebensspanne im Mai am niedrigsten ($-0{,}35$\,J.) und im Oktober am höchsten ($+0{,}37$\,J.) ist ($r = -0{,}93$; $p < 0{,}001$).
+	\item Britische Vergleichsdaten (1971, $10\,\%$-Stichprobe): Angestellte eher im Frühjahr, Arbeiter eher im Herbst/Winter geboren.
+\end{itemize}
+
+\vspace{0.6em}
+\begin{center}
+	\includegraphics[width=\textwidth]{figures/fig3_labeled.png}
+	\captionof{figure}{Prozentuale Abweichungen der saisonalen Geburtenverteilung nach Bildungsstand in Österreich (Alter $50+$, 1991) und Differenzen im mittleren Sterbealter (modifiziert nach \cite{doblhammer2001lifespan}, Fig.\,3).}
+\end{center}
+
+\newpage
+
+\textbf{3. Selektives Überleben \& 4. Frühkindliche Schwächung (Folien 8--9)}
+\begin{itemize}
+	\setlength{\itemsep}{0.15em}
+	\item Säuglingsdaten: Dänemark, Geburtskohorten 1911--1915 (Juni $+32\,\%$ gegenüber Januar).
+	\item Selektives Überleben würde eine negative Korrelation zwischen Säuglings- und Alterssterblichkeit erfordern; beobachtet wird eine positive Korrelation ($r = 0{,}87$; $p < 0{,}0001$).
+\end{itemize}
+
+\vspace{0.6em}
+\begin{center}
+	\includegraphics[width=\textwidth]{figures/fig4_labeled.png}
+	\captionof{figure}{Standardisierte Sterberaten dänischer Säuglinge im 1.\,Lebensjahr (1911--1915) und ab 50 Jahren nach Geburtsmonat (modifiziert nach \cite{doblhammer2001lifespan}, Fig.\,4).}
+\end{center}
+
+\newpage
+
+\handoutsection{3. Ergebnisse (Folien 10--11)}
+
+\begin{itemize}
+	\setlength{\itemsep}{0.15em}
+	\item Dänemark (mittlere Restlebenserwartung ab 50 Jahren: $27{,}52$\,J.): Q2 $-0{,}19 \pm 0{,}05$\,J., Q4 $+0{,}12 \pm 0{,}04$\,J.
+	\item Österreich (mittleres Sterbealter: $77{,}70$\,J.): KW 14--26 $-0{,}28 \pm 0{,}03$\,J., KW 40--52 $+0{,}32 \pm 0{,}03$\,J.
+	\item Australien: Q2 $78{,}00$\,J. vs. Q4 $77{,}65$\,J.
+	\item Britische Migranten in Australien (nicht in Fig.\,1 dargestellt; $n = 43.074$): Unterschiede zu gebürtigen Australiern wurden mittels einseitiger $t$-Tests geprüft (März--Mai: $p < 0{,}007$; Nov.--Jan.: $p < 0{,}001$); in diesen Monaten kein signifikanter Unterschied zu Dänen und Österreichern, allerdings stärkeres Rauschen wegen kleinerer Stichprobe.
+\end{itemize}
+
+\vspace{0.6em}
+\begin{center}
+	\includegraphics[width=\textwidth]{figures/fig1_labeled.png}
+	\captionof{figure}{Abweichung der verbleibenden Lebensspanne ab 50 Jahren nach Geburtsmonat im Ländervergleich (modifiziert nach \cite{doblhammer2001lifespan}, Fig.\,1).}
+\end{center}
+
+\newpage
+
+\handoutsection{4. Zusatzabbildungen (nicht auf den Folien)}
+
+\textbf{Altersverlauf 70--85 Jahre (Fig.\,2B)}
+
+Die Trendkurven von Juni- und Dezember-Geborenen verlaufen parallel ohne Annäherung im hohen Alter.
+
+\vspace{0.5em}
+\begin{center}
+	\includegraphics[width=\textwidth]{figures/fig2_b_labeled.png}
+	\captionof{figure}{Monatliche Sterberaten und exponentielle Sterblichkeitstrajektorien zwischen 70 und 85 Jahren für Juni- und Dezember-Geborene (modifiziert nach \cite{doblhammer2001lifespan}, Fig.\,2B).}
+\end{center}
+
+\newpage
+
+\textbf{Sterblichkeitsverlauf ab Geburtstag (Fig.\,2C)}
+
+Der saisonale Winter-Peak tritt je nach Geburtsmonat unterschiedlich weit nach dem Geburtstag auf, gleicht sich über volle 12 Monate aber nahezu aus (kein Birthday-Effekt).
+
+\vspace{0.5em}
+\begin{center}
+	\includegraphics[width=\textwidth]{figures/fig2_c_labeled.png}
+	\captionof{figure}{Monatliche Abweichungen von der jährlichen Sterberate (Frauen) in den Monaten seit dem letzten Geburtstag nach Geburtsmonat (modifiziert nach \cite{doblhammer2001lifespan}, Fig.\,2C).}
+\end{center}
+
+\newpage
+
+\handoutsection{5. Methodische Details \& weitere Befunde (nicht auf den Folien)}
+
+\begin{itemize}
+	\setlength{\itemsep}{0.12em}
+	\item Sterbetafel (Dänemark): Umrechnung zentraler Sterberaten $m_x$ in $q_x$ nach der Greville-Methode ($q_x = m_x / [1 + 0{,}5\,m_x + \allowbreak (m_x - \ln c)\,m_x / 12]$).
+	\item Signifikanztests: Paarweise Quartalsvergleiche (Österreich/Australien) per $t$-Tests mit Bonferroni"=Anpassung ($\alpha = 0{,}05$); Migranten"=Vergleiche (März--Mai, Nov.--Jan.) per einseitiger $t$-Tests.
+	\item Normierung (Folien 6--9): Fig.\,2A auf Jahresmittel ($= 1{,}00$); multivariate Regression (Fig.\,2C) und H3/H4 (Fig.\,4) auf Januar"=Geborene ($= 1{,}00$).
+	\item Geschlechtervergleich: Gleiches Monatsmuster bei Frauen und Männern in allen vier Populationen (Ausschläge in Dänemark bei Männern etwas größer).
+	\item Geburtsgewicht \& frühe Einflüsse: Zitierte Wiener Studie (1865--1930) zeigt $+47{,}3$\,g bei Sept.--Nov.-Geborenen; genannt werden Ernährungsstatus der Mutter und saisonale Infektionen (u.\,a. Urogenitaltrakt, 3.\,Trimester).
+	\item Kohortenvergleich (Dänemark): Effekt bei Geburtsjahrgängen 1863--1888 um den Faktor $1{,}72$ größer als bei 1889--1918.
+\end{itemize}
+
+\vspace{0.25em}
+\textbf{Todesursachen in Österreich (1990--1997, Supplement Tabelle\,2)}
+
+Das Muster zeigt sich bei zahlreichen großen Todesursachen (darunter Herz-, Kreislauf-, Atemwegs- und Verdauungskrankheiten), nicht nur bei einer einzelnen Erkrankung.
+
+\begin{center}
+	\footnotesize\setlength{\tabcolsep}{4.5pt}
+	\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.9cm}rrrrrr@{}}
+		\toprule
+		Todesursache (ICD) & Winter & Frühjahr & Sommer & Herbst & $p$-Wert & Sterbefälle \\
+		 & (Jan.--Mär.) & (Apr.--Jun.) & (Jul.--Sep.) & (Okt.--Dez.) & (ANOVA) & $n$ \\
+		\midrule
+		Herzkrankheiten (390--429, 440--458) & $-0{,}08$ & $-0{,}30$ & $0{,}06$ & $0{,}33$ & $0{,}00$ & $257.167$ \\
+		Zerebrovaskuläre Erkr. (CVD, 430--438) & $-0{,}01$ & $-0{,}23$ & $-0{,}03$ & $0{,}27$ & $0{,}00$ & $80.367$ \\
+		\addlinespace[0.25em]
+		\multicolumn{7}{@{}l}{\textit{Bösartige Neubildungen}} \\
+		\quad Brust (174) & $0{,}12$ & $-0{,}25$ & $0{,}00$ & $0{,}14$ & $0{,}53$ & $12.201$ \\
+		\quad Uterus \& weibl. Genitalorg. (179--184) & $0{,}05$ & $-0{,}08$ & $0{,}10$ & $-0{,}07$ & $0{,}92$ & $9.530$ \\
+		\quad Prostata \& männl. Genitalorg. (185--187) & $-0{,}18$ & $-0{,}05$ & $0{,}01$ & $0{,}24$ & $0{,}40$ & $9.401$ \\
+		\quad Harnorgane (188--189) & $-0{,}09$ & $0{,}07$ & $-0{,}39$ & $0{,}42$ & $0{,}06$ & $8.508$ \\
+		\quad Hämoblastosen (201--208) & $-0{,}19$ & $-0{,}07$ & $-0{,}02$ & $0{,}28$ & $0{,}44$ & $9.147$ \\
+		\quad Lunge (162) & $-0{,}14$ & $-0{,}18$ & $0{,}06$ & $0{,}26$ & $0{,}06$ & $24.178$ \\
+		\quad Magen (151) & $-0{,}10$ & $-0{,}44$ & $0{,}03$ & $0{,}50$ & $0{,}00$ & $12.689$ \\
+		\quad Darm (152--154) & $-0{,}02$ & $-0{,}12$ & $0{,}12$ & $0{,}02$ & $0{,}70$ & $21.233$ \\
+		\quad Sonstige & $-0{,}07$ & $-0{,}24$ & $-0{,}01$ & $0{,}33$ & $0{,}00$ & $39.359$ \\
+		\addlinespace[0.25em]
+		Atemwegssystem (460--479, 488--519) & $0{,}04$ & $-0{,}18$ & $-0{,}16$ & $0{,}33$ & $0{,}05$ & $18.018$ \\
+		Pneumonie \& Influenza (480--487) & $-0{,}01$ & $-0{,}10$ & $-0{,}35$ & $0{,}45$ & $0{,}02$ & $10.807$ \\
+		Verdauungssystem (520--579) & $0{,}23$ & $-0{,}20$ & $-0{,}28$ & $0{,}24$ & $0{,}01$ & $27.384$ \\
+		Diabetes mellitus (250) & $-0{,}06$ & $-0{,}33$ & $0{,}19$ & $0{,}20$ & $0{,}06$ & $13.537$ \\
+		Sonstige natürliche Ursachen & $-0{,}26$ & $-0{,}22$ & $-0{,}08$ & $0{,}58$ & $0{,}00$ & $27.197$ \\
+		Gewaltsam / äußere Ursachen (E800--E999) & $-0{,}04$ & $-0{,}41$ & $-0{,}01$ & $0{,}49$ & $0{,}00$ & $21.998$ \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+{\footnotesize Abweichung vom mittleren Sterbealter (in Jahren) nach Geburtsjahreszeit (\cite{doblhammer2001lifespan}, Supplement Tabelle\,2).}
+
+\vspace{1.0em}
+\bibliographystyle{plain}
+\bibliography{references}
+\label{handout:lastpage}
+
+\end{document}
