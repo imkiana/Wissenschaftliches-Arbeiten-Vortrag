@@ -49,7 +49,7 @@
 \newenvironment{tubox}[1]{%
 	\def\tuboxtitletext{#1}%
 	\begin{lrbox}{\tuboxcontent}%
-		\begin{minipage}{\dimexpr\textwidth-16pt\relax}%
+		\begin{minipage}{\dimexpr\linewidth-16pt\relax}%
 			\color{white}%
 		}{%
 		\end{minipage}%
@@ -57,7 +57,7 @@
 	\par\noindent
 	\sbox{\tuboxtitle}{\large\bfseries\color{TUGruenDunkel}\tuboxtitletext}%
 	\begin{tikzpicture}
-		\pgfmathsetmacro{\boxW}{\textwidth}%
+		\pgfmathsetmacro{\boxW}{\linewidth}%
 		\pgfmathsetmacro{\titleH}{\ht\tuboxtitle + 4.8}%
 		\pgfmathsetmacro{\titleW}{\wd\tuboxtitle + 11}%
 		\pgfmathsetmacro{\titleWtop}{\titleW + \titleH}%
@@ -381,7 +381,7 @@
 				\onslide<2->
 				\textbf{Nein}
 				
-				Geburten hoher Bildungsschichten waren im Frühling sogar höher, dennoch leben Frühlingsgeborene kürzer.
+				Geburten hoher Bildungsschichten waren im Frühjahr sogar höher, dennoch leben Frühjahrsgeborene kürzer.
 				\onslide<1->
 				
 			\end{column}
