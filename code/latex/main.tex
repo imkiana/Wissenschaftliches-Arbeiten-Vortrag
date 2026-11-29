@@ -1,3 +1,4 @@
+
 \documentclass[aspectratio=169]{beamer}
 \usetheme{Boadilla}
 
@@ -6,6 +7,8 @@
 \usepackage[ngerman]{babel}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
 
 % TU Dortmund Corporate Design
 \definecolor{TUGruen}{RGB}{132, 184, 25}
@@ -40,7 +43,35 @@
 \setbeamertemplate{itemize item}[square]
 \setbeamertemplate{itemize subitem}[square]
 
-% Fusszeile ohne Hyperlinks
+% Kasten mit TU-gruener Hinterlegung und einleitender Ueberschrift (45-Grad-Ausschnitt)
+\newsavebox{\tuboxcontent}
+\newsavebox{\tuboxtitle}
+\newenvironment{tubox}[1]{%
+	\def\tuboxtitletext{#1}%
+	\begin{lrbox}{\tuboxcontent}%
+		\begin{minipage}{\dimexpr\textwidth-16pt\relax}%
+			\color{white}%
+}{%
+		\end{minipage}%
+	\end{lrbox}%
+	\par\noindent
+	\sbox{\tuboxtitle}{\large\bfseries\color{TUGruenDunkel}\tuboxtitletext}%
+	\begin{tikzpicture}
+		\pgfmathsetmacro{\boxW}{\textwidth}%
+		\pgfmathsetmacro{\titleH}{\ht\tuboxtitle + 4.8}%
+		\pgfmathsetmacro{\titleW}{\wd\tuboxtitle + 11}%
+		\pgfmathsetmacro{\titleWtop}{\titleW + \titleH}%
+		\pgfmathsetmacro{\bodyH}{\ht\tuboxcontent + \dp\tuboxcontent + 14}%
+		\pgfmathsetmacro{\totalH}{\titleH + \bodyH}%
+		\pgfmathsetmacro{\titleBaseY}{\bodyH + 3.2}%
+		\pgfmathsetmacro{\bodyTopY}{\bodyH - 7}%
+		\fill[TUGruenDunkel] (0,0) -- (\boxW pt,0) -- (\boxW pt,\totalH pt) -- (\titleWtop pt,\totalH pt) -- (\titleW pt,\bodyH pt) -- (0,\bodyH pt) -- cycle;
+		\node[anchor=base west, inner sep=0pt] at (8pt, \titleBaseY pt) {\usebox{\tuboxtitle}};
+		\node[anchor=north west, inner sep=0pt] at (8pt, \bodyTopY pt) {\usebox{\tuboxcontent}};
+	\end{tikzpicture}\par
+}
+
+% Fußzeile ohne Hyperlinks
 \makeatletter
 \setbeamertemplate{footline}{
 	\leavevmode%
@@ -53,15 +84,15 @@
 		\end{beamercolorbox}%
 		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
 			\usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
-			\insertframenumber{} / \inserttotalframenumber\hspace*{2ex} 
+			\insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
 	\end{beamercolorbox}}%
 	\vskip0pt%
 }
 \makeatother
 
+
 \begin{document}
 	
-	% Titelseite / Frontpage
 	\begin{frame}[plain]
 		\titlepage
 	\end{frame}
@@ -70,72 +101,62 @@
 		\tableofcontents
 	\end{frame}
 	
+	
 	\section{Einleitung}
+	
 	\begin{frame}{Einleitung}
 		
 		\begin{center}
-			{\Large\bfseries
-				Kann unser Geburtsmonat unsere Lebenserwartung beeinflussen?
-			}
+			\vspace{0.3cm}
+			
+			{\LARGE\bfseries\color{TUGruenDunkel}
+				Beeinflusst der Geburtsmonat die\\
+				Lebenserwartung?}
+			
+			\vspace{1cm}
 		\end{center}
 		
-		\vspace{0.8em}
-		
-		\textbf{\large Hintergrund}
-		
 		\begin{itemize}
-			\item Unterschiedliche Umweltbedingungen je nach Jahreszeit
-			\item Mögliche Einflüsse bereits während der Schwangerschaft und frühen Kindheit
-			\item Potenziell langfristige Auswirkungen auf die Gesundheit
+			\item Lebenserwartung wird durch viele Faktoren beeinflusst
+			\item Jahreszeitliche Unterschiede bereits vor und nach der Geburt
+			\item Mögliche langfristige Auswirkungen auf die Gesundheit
+			\item Untersuchung von Doblhammer und Vaupel (2001)
 		\end{itemize}
 		
-		\vspace{0.8em}
-		
-		\begin{block}{Zentrale Forschungsfrage}
-			Unterscheidet sich die Lebenserwartung von Menschen abhängig davon, in welchem Monat sie geboren wurden?
-		\end{block}
-		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{Quelle: \cite{doblhammer2001lifespan}}
-		\end{flushleft}
-		
-		\nocite{doblhammer2001lifespan}
-		
 	\end{frame}
-	
-	
+
+
 	\section{Daten \& Datenqualität}
 	
+	% Dänemark
 	\begin{frame}{Daten \& Datenqualität: Dänemark}
 		
 		\begin{columns}[c]
 			
-			\begin{column}{0.36\textwidth}
+			\begin{column}{0.34\textwidth}
 				\centering
 				\includegraphics[width=\linewidth]{figures/denmark_w3.png}
 			\end{column}
 			
-			\begin{column}{0.58\textwidth}
+			\begin{column}{0.62\textwidth}
 				
 				{\Large\bfseries Dänemark}
 				
-				\vspace{0.5em}
+				\vspace{0.4em}
 				
 				\textbf{Datengrundlage}
 				\begin{itemize}
 					\item 1.371.003 Personen ab 50 Jahren
-					\item Beobachtungszeitraum: 1968–1998
-					\item 86\% der Beobachtungen starben
+					\item Beobachtung: 1968 bis 1998
 				\end{itemize}
 				
-				\vspace{0.4em}
+				\vspace{0.3em}
 				
 				\textbf{Datenqualität}
 				\begin{itemize}
-					\item Bevölkerungsregister mit individuellen Geburts- und Sterbedaten
-					\item Noch lebende Personen wurden berücksichtigt
+					\item Bevölkerungsregister mit Geburts- und Sterbedaten
+					\item 1.994 Personen (ca. 0,14\,\%) ausgeschlossen
+					\item 86\,\% starben, 14\,\% lebten am Beobachtungsende noch
 				\end{itemize}
 				
 			\end{column}
@@ -143,39 +164,45 @@
 		\end{columns}
 		
 		\vfill
+		
 		\begin{flushleft}
-			\tiny\textcolor{gray}{Quelle: \cite{doblhammer2001lifespan}}
+			\tiny\textcolor{gray}{
+				Karte: \cite{tubs2011denmark};
+				Daten: \cite{doblhammer2001lifespan}
+			}
 		\end{flushleft}
 		
 	\end{frame}
 	
+	% Österreich
 	\begin{frame}{Daten \& Datenqualität: Österreich}
 		
 		\begin{columns}[c]
 			
-			\begin{column}{0.36\textwidth}
+			\begin{column}{0.34\textwidth}
 				\centering
 				\includegraphics[width=\linewidth]{figures/austria_w3.png}
 			\end{column}
 			
-			\begin{column}{0.58\textwidth}
+			\begin{column}{0.62\textwidth}
 				
 				{\Large\bfseries Österreich}
 				
-				\vspace{0.5em}
+				\vspace{0.4em}
 				
 				\textbf{Datengrundlage}
 				\begin{itemize}
 					\item 681.677 Verstorbene ab 50 Jahren
-					\item Sterbezeitraum: 1988–1996
+					\item Sterbezeitraum: 1988 bis 1996
 				\end{itemize}
 				
-				\vspace{0.4em}
+				\vspace{0.3em}
 				
 				\textbf{Datenqualität}
 				\begin{itemize}
 					\item Geburts- und Sterbedaten aus Sterbeurkunden
 					\item Keine Daten zu noch lebenden Personen
+					\item Vergleich des durchschnittlichen Sterbealters statt Sterberaten
 				\end{itemize}
 				
 			\end{column}
@@ -183,40 +210,46 @@
 		\end{columns}
 		
 		\vfill
+		
 		\begin{flushleft}
-			\tiny\textcolor{gray}{Quelle: \cite{doblhammer2001lifespan}}
+			\tiny\textcolor{gray}{
+				Karte: \cite{tubs2011austria};
+				Daten: \cite{doblhammer2001lifespan}
+			}
 		\end{flushleft}
 		
 	\end{frame}
 	
+	% Australien
 	\begin{frame}{Daten \& Datenqualität: Australien}
 		
 		\begin{columns}[c]
 			
-			\begin{column}{0.36\textwidth}
+			\begin{column}{0.34\textwidth}
 				\centering
 				\includegraphics[width=\linewidth]{figures/australia_w3.png}
 			\end{column}
 			
-			\begin{column}{0.58\textwidth}
+			\begin{column}{0.62\textwidth}
 				
 				{\Large\bfseries Australien}
 				
-				\vspace{0.5em}
+				\vspace{0.4em}
 				
 				\textbf{Datengrundlage}
 				\begin{itemize}
-					\item 219.820 Verstorbene ab 50 Jahren
-					\item Zusätzlich 43.074 Migranten aus Großbritannien
-					\item Sterbezeitraum: 1993–1997
+					\item 219.820 in Australien geborene Verstorbene
+					\item Zusätzlich 43.074 in Großbritannien geborene Verstorbene
+					\item Sterbezeitraum: 1993 bis 1997
 				\end{itemize}
 				
-				\vspace{0.4em}
+				\vspace{0.3em}
 				
 				\textbf{Datenqualität}
 				\begin{itemize}
 					\item Geburts- und Sterbedaten aus Sterbeurkunden
 					\item Keine Daten zu noch lebenden Personen
+					\item Vergleich des durchschnittlichen Sterbealters
 				\end{itemize}
 				
 			\end{column}
@@ -224,173 +257,335 @@
 		\end{columns}
 		
 		\vfill
+		
 		\begin{flushleft}
-			\tiny\textcolor{gray}{Quelle: \cite{doblhammer2001lifespan}}
+			\tiny\textcolor{gray}{
+				Karte: \cite{tubs2011australia};
+				Daten: \cite{doblhammer2001lifespan}
+			}
 		\end{flushleft}
 		
 	\end{frame}
-	
-	\section{Hypothesen \& Ausschluss}
+
+
+	\section{Hypothesen \& Ausschluss}	
 	
 	% Hypothese 1
 	\begin{frame}{Hypothesen \& Ausschluss}
+		
 		\begin{columns}[c]
-			\begin{column}{0.03\textwidth}\end{column}
+			
 			\begin{column}{0.50\textwidth}
 				\centering
 				\includegraphics[width=\linewidth]{figures/fig2_a_labeled.png}
 			\end{column}
-			\begin{column}{0.44\textwidth}
-				\textbf{\large 1. Sterblichkeitsphasen}\par
-				\vspace{0.4em}
-				\begin{itemize}
-					\item Entsteht der Unterschied in der Lebenserwartung nur als statistisches Artefakt, weil die Menschen gehäuft im Winter sterben?
-					\vspace{0.4em}
-					\item Die Frühjahrsgeborenen sterben in jedem einzelnen Monat häufiger als die Herbstgeborenen.
-				\end{itemize}
+			
+			\begin{column}{0.46\textwidth}
+				
+				\textbf{\large 1. Sterblichkeitsphasen}
+				
+				\vspace{0.5em}
+				
+				\textbf{Fragestellung}
+				
+				Entsteht der Unterschied nur durch die saisonale Häufung von Todesfällen?
+				
+				\vspace{0.5em}
+				
+				\textbf{Nein}
+				
+				Frühjahrsgeborene sterben in jedem einzelnen Monat häufiger als Herbstgeborene.
+				
 			\end{column}
-			\begin{column}{0.03\textwidth}\end{column}
+			
 		\end{columns}
 		
 		\vfill
+		
 		\begin{flushleft}
-			\hspace*{0.03\textwidth}\tiny\textcolor{gray}{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 2A}
+			\tiny\textcolor{gray}{
+				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 2A
+			}
 		\end{flushleft}
-	\end{frame}
+		
+	\end{frame}	
 	
 	% Hypothese 2
 	\begin{frame}{Hypothesen \& Ausschluss}
+		
 		\begin{columns}[c]
-			\begin{column}{0.03\textwidth}\end{column}
-			\begin{column}{0.44\textwidth}
-				\textbf{\large 2. soziale Unterschiede}\par
-				\vspace{0.4em}
-				\begin{itemize}
-					\item Entsteht der Effekt in der Lebenserwartung durch soziale Unterschiede?
-					\vspace{0.4em}
-					\item Geburten hoher Bildsungschichten waren im Frühling sogar höher, dennoch leben Frühlingsgeborene kürzer.
-				\end{itemize}
+			
+			\begin{column}{0.46\textwidth}
+				
+				\textbf{\large 2. Soziale Unterschiede}
+				
+				\vspace{0.5em}
+				
+				\textbf{Fragestellung}
+				
+				Entstehen die Unterschiede durch soziale Faktoren, die mit saisonalen Geburtenmustern zusammenhängen?
+				
+				\vspace{0.5em}
+				
+				\textbf{Nein}
+				
+				Geburten hoher Bildungsschichten waren im Frühling sogar höher, dennoch leben Frühlingsgeborene kürzer.
+				
 			\end{column}
+			
 			\begin{column}{0.50\textwidth}
 				\centering
 				\includegraphics[width=\linewidth]{figures/fig3_labeled.png}
 			\end{column}
-			\begin{column}{0.03\textwidth}\end{column}
+			
 		\end{columns}
 		
 		\vfill
+		
 		\begin{flushleft}
-			\hspace*{0.03\textwidth}\tiny\textcolor{gray}{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 3}
+			\tiny\textcolor{gray}{
+				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 3
+			}
 		\end{flushleft}
+		
 	\end{frame}
 	
-	% Hypothesen 3 und 4 zusammengefasst
+	% Hypothese 3
 	\begin{frame}{Hypothesen \& Ausschluss}
+		
 		\begin{columns}[c]
-			\begin{column}{0.03\textwidth}\end{column}
 			
-			\begin{column}{0.48\textwidth}
+			\begin{column}{0.50\textwidth}
 				\centering
 				\includegraphics[width=\linewidth]{figures/fig4_labeled.png}
 			\end{column}
 			
 			\begin{column}{0.46\textwidth}
-				\textbf{\large 3. Selektives Überleben und frühkindliche Schwächung}\par
-				\vspace{0.3em}
 				
-				\small
-				\textbf{Selektives Überleben:}
-				\begin{itemize}
-					\item Sterben besonders schwache Säuglinge frühzeitig, sodass vor allem robuste Kinder das Erwachsenenalter erreichen?
-				\end{itemize}
+				\textbf{\large 3. Selektives Überleben}
 				
-				\vspace{0.2em}
+				\vspace{0.5em}
 				
-				\textbf{Langfristige Schwächung:}
-				\begin{itemize}
-					\item Beeinträchtigen ungünstige Bedingungen während Schwangerschaft und früher Kindheit die Gesundheit langfristig?
-				\end{itemize}
+				\textbf{Fragestellung}
+				
+				Sterben besonders viele schwache Herbstgeborene im ersten Lebensjahr, sodass vor allem robuste Kinder überleben?
+				
+				\vspace{0.5em}
+				
+				\textbf{Ergebnis}
+				
+				Nein. Die höchste Säuglingssterblichkeit zeigte sich bei im Juni geborenen Kindern. Ihre standardisierte Sterberate lag 32\,\% über der von Januar-Geborenen.
+				
 			\end{column}
 			
-			\begin{column}{0.03\textwidth}\end{column}
 		\end{columns}
 		
 		\vfill
+		
 		\begin{flushleft}
-			\hspace*{0.03\textwidth}\tiny\textcolor{gray}{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4}
+			\tiny\textcolor{gray}{
+				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4
+			}
 		\end{flushleft}
+		
 	\end{frame}
 	
-	\section{Ergebnis \& Fazit}
-	
-	\begin{frame}{Ergebnis \& Fazit}
-		
-		\textbf{\large Zusammenhang zwischen Geburtsmonat und Lebenserwartung}
-		
-		\vspace{0.5em}
+	% Hypothese 4
+	\begin{frame}{Hypothesen \& Ausschluss}
 		
 		\begin{columns}[c]
 			
-			\begin{column}{0.32\textwidth}
+			\begin{column}{0.50\textwidth}
 				\centering
-				\textbf{\large Dänemark}
-				
-				\vspace{0.3em}
-				
-				\textcolor{TUGruenDunkel}{\Large\textbf{0,3 Jahre}}
-				
-				\small
-				Herbstgeborene leben länger als Frühjahrsgeborene.
+				\includegraphics[width=\linewidth]{figures/fig4_labeled.png}
 			\end{column}
 			
-			\begin{column}{0.32\textwidth}
-				\centering
-				\textbf{\large Österreich}
+			\begin{column}{0.46\textwidth}
+				
+				\textbf{\large 4. Frühkindliche Schwächung}
+				
+				\vspace{0.5em}
+				
+				\textbf{Fragestellung}
+				
+				Können ungünstige Bedingungen während der Schwangerschaft oder im ersten Lebensjahr die Gesundheit langfristig schwächen?
+				
+				\vspace{0.5em}
+				
+				\textbf{Ergebnis}
+				
+				Ja, die Daten sprechen dafür: Säuglings- und Erwachsenensterblichkeit weisen ein positives Zusammenhangsmuster auf.
 				
 				\vspace{0.3em}
 				
-				\textcolor{TUGruenDunkel}{\Large\textbf{0,6 Jahre}}
+				\textbf{\large Korrelation:}
+				\textcolor{TUGruenDunkel}{\textbf{r = 0,87; p < 0,0001}}
 				
-				\small
-				Gleicher Zusammenhang, aber stärker ausgeprägt.
-			\end{column}
-			
-			\begin{column}{0.32\textwidth}
-				\centering
-				\textbf{\large Australien}
-				
-				\vspace{0.3em}
-				
-				\textcolor{TUGruenDunkel}{\Large\textbf{Umgekehrt}}
-				
-				\small
-				Das Muster ist aufgrund der Jahreszeiten um ein halbes Jahr verschoben.
 			\end{column}
 			
 		\end{columns}
 		
-		\vspace{0.7em}
+		\vfill
 		
-		\begin{block}{Zentrales Fazit}
-			\begin{itemize}
-				\item Der Geburtsmonat steht in einem statistisch signifikanten Zusammenhang mit der verbleibenden Lebenserwartung ab 50 Jahren.
+		\begin{flushleft}
+			\tiny\textcolor{gray}{
+				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4
+			}
+		\end{flushleft}
+		
+	\end{frame}
+
+
+	\section{Ergebnisse}
+	
+	% Effektstärken
+	\begin{frame}{Ergebnisse: Unterschiede nach Geburtsmonat}
+		
+		\begin{columns}[c,onlytextwidth]
+			
+			\begin{column}{0.54\textwidth}
+				\centering
+				\includegraphics[width=0.92\linewidth]{figures/fig1_labeled.png}
+			\end{column}
+			
+			\begin{column}{0.43\textwidth}
 				
-				\item Saisonale Umweltbedingungen während der Schwangerschaft und frühen Kindheit könnten die spätere Gesundheit beeinflussen.
+				\textbf{\large Quartalsspannweiten}
 				
-				\item Der Zusammenhang ist bei älteren Geburtsjahrgängen stärker ausgeprägt.
-			\end{itemize}
-		\end{block}
+				\vspace{0.4em}
+				
+				\small
+				\textbf{Dänemark:} \textcolor{TUGruenDunkel}{\textbf{$\Delta$ 0,3 Jahre}}\\
+				{\footnotesize Herbstgeborene leben länger als Frühjahrsgeborene.}
+				
+				\vspace{0.35em}
+				
+				\textbf{Österreich:} \textcolor{TUGruenDunkel}{\textbf{$\Delta$ 0,6 Jahre}}\\
+				{\footnotesize Gleiches Muster, doppelt so stark ausgeprägt.}
+				
+				\vspace{0.35em}
+				
+				\textbf{Australien:} \textcolor{TUGruenDunkel}{\textbf{$\Delta$ 0,35 Jahre}}\\
+				{\footnotesize Umgekehrt: Q2 (78,00 J.) vs. Q4 (77,65 J.).}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.35em}
+		
+		\begin{tubox}{Befund \& Signifikanz}
+			Alle drei Länderunterschiede sind statistisch signifikant ($p < 0{,}001$). Dänemark und Österreich verlaufen gleich, Australien ist um ein halbes Jahr verschoben.
+		\end{tubox}
 		
 		\vfill
 		
 		\begin{flushleft}
-			\tiny\textcolor{gray}{Quelle: \cite{doblhammer2001lifespan}, Results und Discussion}
+			\tiny\textcolor{gray}{
+				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Results und Fig. 1
+			}
 		\end{flushleft}
 		
 	\end{frame}
 	
+	
+	% Australien und britische Migranten
+	\begin{frame}{Ergebnisse: Der Vergleich mit Australien}
+		
+		\textbf{\large Warum ist das australische Ergebnis besonders aufschlussreich?}
+		
+		\vspace{0.3em}
+		
+		\begin{columns}[t,onlytextwidth]
+			
+			\begin{column}{0.49\textwidth}
+				
+				\textbf{In Australien Geborene (AU)}
+				
+				\small
+				\begin{itemize}
+					\item Umgekehrtes Muster zur Nordhalbkugel
+					\item April–Juni: $\varnothing$ 78,00 Jahre
+					\item Oktober–Dezember: $\varnothing$ 77,65 Jahre
+				\end{itemize}
+				
+			\end{column}
+			
+			\begin{column}{0.49\textwidth}
+				
+				\textbf{Britische Migranten}
+				
+				\small
+				\begin{itemize}
+					\item Geboren auf der Nordhalbkugel
+					\item März–Mai: $-$0,26 J. vs. AU ($p < 0{,}007$)
+					\item Nov.–Jan.: +0,36 J. vs. AU ($p < 0{,}001$)
+				\end{itemize}
+				
+			\end{column}
+			
+		\end{columns}
+		
+		\vspace{0.8em}
+		
+		\begin{tubox}{Bedeutung des Befunds}
+			Obwohl die britischen Migranten in Australien starben, blieb ihr Muster dem der Nordhalbkugel ähnlich. Das spricht dafür, dass saisonale Umweltbedingungen rund um Geburt und frühe Kindheit entscheidend sind.
+		\end{tubox}
+		
+		\vfill
+		
+		\begin{flushleft}
+			\tiny\textcolor{gray}{
+				Quelle: \cite{doblhammer2001lifespan}, Results und Discussion
+			}
+		\end{flushleft}
+		
+	\end{frame}
+	
+	
+	\section{Fazit}
+	
+	\begin{frame}{Fazit}
+		
+		\textbf{\large Was lässt sich aus den Ergebnissen schließen?}
+		
+		\vspace{0.4em}
+		
+		\textbf{Synthese}
+		
+		\begin{itemize}
+			\item Sterblichkeit im Jahresverlauf und soziale Unterschiede erklären den Effekt nicht.
+			\item Selektives Überleben im Säuglingsalter wird nicht gestützt.
+			\item Pränatale und frühkindliche Bedingungen sind die plausibelste Erklärung.
+		\end{itemize}
+		
+		\vspace{0.4em}
+		
+		\textbf{Kritische Einordnung}
+		
+		\begin{itemize}
+			\item Der Effekt ist auf individueller Ebene moderat und erlaubt keine Vorhersage für einzelne Menschen.
+			\item Bei jüngeren Geburtsjahrgängen ist der Zusammenhang deutlich schwächer.
+			\item Verbesserungen der mütterlichen und kindlichen Gesundheit könnten dazu beigetragen haben.
+			\item Die Daten zeigen einen Zusammenhang, beweisen aber keinen direkten Kausalmechanismus.
+		\end{itemize}
+		
+		\vspace{0.5em}
+		
+		\vfill
+		
+		\begin{flushleft}
+			\tiny\textcolor{gray}{
+				Quelle: \cite{doblhammer2001lifespan}, Discussion und Conclusion
+			}
+		\end{flushleft}
+		
+	\end{frame}
+
 	\section*{Literatur}
+	
 	\bibliographystyle{apalike}
+	
 	\begin{frame}{Literatur}
 		\footnotesize
 		\bibliography{references}
