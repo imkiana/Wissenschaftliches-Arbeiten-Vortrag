@@ -71,6 +71,14 @@
 	\end{tikzpicture}\par
 }
 
+% Nummeriertes TU-gruenes Viereck (analog zum TOC-Stil)
+\newcommand{\tubadge}[1]{%
+	\tikz[baseline=-0.6ex]\node[fill=TUGruenDunkel, text=white, font=\footnotesize\bfseries, minimum width=1.35em, minimum height=1.35em, inner sep=0pt]{#1};%
+}
+\newcommand{\tuarrow}{%
+	\tikz[baseline=-0.5ex]\draw[->, >=latex, TUGruenDunkel, line width=1.5pt] (0,0) -- (15pt,0);%
+}
+
 % Fußzeile ohne Hyperlinks
 \makeatletter
 \setbeamertemplate{footline}{
@@ -97,31 +105,58 @@
 		\titlepage
 	\end{frame}
 	
-	\begin{frame}{Überblick}
-		\tableofcontents
-	\end{frame}
-	
 	
 	\section{Einleitung}
 	
-	\begin{frame}{Einleitung}
+	\begin{frame}[t]{Einleitung}
+		
+		\vspace{0.3em}
+		
+		\begin{tubox}{Zentrale Forschungsfrage}
+			{\centering\Large\textbf{Beeinflusst der Geburtsmonat die Lebenserwartung?}\par}
+		\end{tubox}
+		
+		\vskip 0pt plus 1filll
+		
+		\begin{columns}[c,onlytextwidth]
+			\begin{column}{0.43\textwidth}
+				\centering
+				Klingt absurd, nach Zufall oder Astrologie
+			\end{column}
+			\begin{column}{0.14\textwidth}
+				\centering
+				\tikz\draw[->, >=latex, TUGruenDunkel, line width=1.8pt] (0,0) -- (22pt,0);
+			\end{column}
+			\begin{column}{0.43\textwidth}
+				\centering
+				Messbare Unterschiede in der Lebensspanne ab dem 50. Lebensjahr
+			\end{column}
+		\end{columns}
+		
+		\vskip 0pt plus 1filll
+		
+		{\large\bfseries
+		\noindent\begin{tikzpicture}
+			\node[anchor=base, inner xsep=0.8em, inner ysep=0pt, text=black] (U) at ($0.5*(\textwidth,0)$) {Überblick};
+			\draw[TUGrau!25, line width=0.8pt] (0.4pt,0.60ex) -- (U.west |- 0,0.60ex);
+			\draw[TUGrau!25, line width=0.8pt] (U.east |- 0,0.60ex) -- ($(\textwidth,0.60ex)-(0.4pt,0)$);
+		\end{tikzpicture}\par}
+		
+		\vspace{1.15em}
 		
 		\begin{center}
-			\vspace{0.3cm}
-			
-			{\LARGE\bfseries\color{TUGruenDunkel}
-				Beeinflusst der Geburtsmonat die\\
-				Lebenserwartung?}
-			
-			\vspace{1cm}
+			{\small
+				\tubadge{1}~Daten \hspace{0.7em}
+				\tuarrow \hspace{0.7em}
+				\tubadge{2}~Hypothesen \hspace{0.7em}
+				\tuarrow \hspace{0.7em}
+				\tubadge{3}~Ergebnisse \hspace{0.7em}
+				\tuarrow \hspace{0.7em}
+				\tubadge{4}~Fazit
+			}
 		\end{center}
 		
-		\begin{itemize}
-			\item Lebenserwartung wird durch viele Faktoren beeinflusst
-			\item Jahreszeitliche Unterschiede bereits vor und nach der Geburt
-			\item Mögliche langfristige Auswirkungen auf die Gesundheit
-			\item Untersuchung von Doblhammer und Vaupel (2001)
-		\end{itemize}
+		\vspace{1.05em}
 		
 	\end{frame}
 
@@ -292,9 +327,11 @@
 				
 				\vspace{0.5em}
 				
+				\onslide<2->
 				\textbf{Nein}
 				
 				Frühjahrsgeborene sterben in jedem einzelnen Monat häufiger als Herbstgeborene.
+				\onslide<1->
 				
 			\end{column}
 			
@@ -327,9 +364,11 @@
 				
 				\vspace{0.5em}
 				
+				\onslide<2->
 				\textbf{Nein}
 				
 				Geburten hoher Bildungsschichten waren im Frühling sogar höher, dennoch leben Frühlingsgeborene kürzer.
+				\onslide<1->
 				
 			\end{column}
 			
@@ -372,9 +411,11 @@
 				
 				\vspace{0.5em}
 				
+				\onslide<2->
 				\textbf{Ergebnis}
 				
 				Nein. Die höchste Säuglingssterblichkeit zeigte sich bei im Juni geborenen Kindern. Ihre standardisierte Sterberate lag 32\,\% über der von Januar-Geborenen.
+				\onslide<1->
 				
 			\end{column}
 			
@@ -412,6 +453,7 @@
 				
 				\vspace{0.5em}
 				
+				\onslide<2->
 				\textbf{Ergebnis}
 				
 				Ja, die Daten sprechen dafür: Säuglings- und Erwachsenensterblichkeit weisen ein positives Zusammenhangsmuster auf.
@@ -420,6 +462,7 @@
 				
 				\textbf{\large Korrelation:}
 				\textcolor{TUGruenDunkel}{\textbf{r = 0,87; p < 0,0001}}
+				\onslide<1->
 				
 			\end{column}
 			
@@ -528,9 +571,11 @@
 		
 		\vspace{0.8em}
 		
+		\onslide<2->
 		\begin{tubox}{Bedeutung des Befunds}
 			Obwohl die britischen Migranten in Australien starben, blieb ihr Muster dem der Nordhalbkugel ähnlich. Das spricht dafür, dass saisonale Umweltbedingungen rund um Geburt und frühe Kindheit entscheidend sind.
 		\end{tubox}
+		\onslide<1->
 		
 		\vfill
 		
