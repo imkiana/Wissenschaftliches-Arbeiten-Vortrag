@@ -80,9 +80,29 @@
 	\tikz[baseline=-0.5ex]\draw[->, >=latex, TUGruenDunkel, line width=1.5pt] (0,0) -- (15pt,0);%
 }
 
+% Einheitliche Quellenzeile unten links auf fester Position
+\newcommand{\framesource}[1]{%
+	\begin{tikzpicture}[remember picture, overlay]
+		\node[anchor=base west, inner sep=0pt, text=gray, font=\tiny]
+			at ([xshift=10.95pt, yshift=0.62cm]current page.south west) {#1};
+	\end{tikzpicture}%
+}
+
+% QR-Code zum Handout (auf Folien 2-12 ueber footline; groesser auf Folie 1)
+\newif\ifshowqr
+\showqrtrue
+
 % Fußzeile ohne Hyperlinks
 \makeatletter
 \setbeamertemplate{footline}{
+	\ifshowqr
+		\begin{tikzpicture}[remember picture, overlay]
+			\node[anchor=south east, inner sep=0pt, align=center] at ([xshift=-0.22cm, yshift=0.40cm]current page.south east) {%
+				\includegraphics[width=1.10cm]{figures/handout_qr.png}\\[-2pt]
+				{\fontsize{5.5}{6}\selectfont\color{TUGrau}Handout}%
+			};
+		\end{tikzpicture}%
+	\fi
 	\leavevmode%
 	\hbox{%
 		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
@@ -104,6 +124,12 @@
 	
 	\begin{frame}[plain]
 		\titlepage
+		\begin{tikzpicture}[remember picture, overlay]
+			\node[anchor=south east, inner sep=0pt, align=center] at ([xshift=-0.45cm, yshift=0.35cm]current page.south east) {%
+				\includegraphics[width=2.1cm]{figures/handout_qr.png}\\[-6pt]
+				{\scriptsize\color{TUGrau}Handout}%
+			};
+		\end{tikzpicture}%
 	\end{frame}
 	
 	
@@ -165,13 +191,16 @@
 	\section{Daten \& Datenqualität}
 	
 	% Dänemark
-	\begin{frame}{Daten \& Datenqualität: Dänemark}
+	\begin{frame}[t]{Daten \& Datenqualität: Dänemark}
+		\vspace{0.35cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.34\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/denmark_w3.png}
+				\begin{minipage}[t][4.8cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth]{figures/denmark_w3.png}
+				\end{minipage}
 			\end{column}
 			
 			\begin{column}{0.62\textwidth}
@@ -199,25 +228,21 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Karte: \cite{tubs2011denmark};
-				Daten: \cite{doblhammer2001lifespan}
-			}
-		\end{flushleft}
+		\framesource{Karte: \cite{tubs2011denmark}; Daten: \cite{doblhammer2001lifespan}}
 		
 	\end{frame}
 	
 	% Österreich
-	\begin{frame}{Daten \& Datenqualität: Österreich}
+	\begin{frame}[t]{Daten \& Datenqualität: Österreich}
+		\vspace{0.35cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.34\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/austria_w3.png}
+				\begin{minipage}[t][4.8cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth]{figures/austria_w3.png}
+				\end{minipage}
 			\end{column}
 			
 			\begin{column}{0.62\textwidth}
@@ -245,25 +270,21 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Karte: \cite{tubs2011austria};
-				Daten: \cite{doblhammer2001lifespan}
-			}
-		\end{flushleft}
+		\framesource{Karte: \cite{tubs2011austria}; Daten: \cite{doblhammer2001lifespan}}
 		
 	\end{frame}
 	
 	% Australien
-	\begin{frame}{Daten \& Datenqualität: Australien}
+	\begin{frame}[t]{Daten \& Datenqualität: Australien}
+		\vspace{0.35cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.34\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/australia_w3.png}
+				\begin{minipage}[t][4.8cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth]{figures/australia_w3.png}
+				\end{minipage}
 			\end{column}
 			
 			\begin{column}{0.62\textwidth}
@@ -292,14 +313,7 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Karte: \cite{tubs2011australia};
-				Daten: \cite{doblhammer2001lifespan}
-			}
-		\end{flushleft}
+		\framesource{Karte: \cite{tubs2011australia}; Daten: \cite{doblhammer2001lifespan}}
 		
 	\end{frame}
 	
@@ -338,13 +352,8 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 2A
-			}
-		\end{flushleft}
+		\vspace{0.55cm}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 2A}
 		
 	\end{frame}	
 	
@@ -380,13 +389,8 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 3
-			}
-		\end{flushleft}
+		\vspace{0.55cm}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 3}
 		
 	\end{frame}
 	
@@ -423,13 +427,8 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4
-			}
-		\end{flushleft}
+		\vspace{0.55cm}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4}
 		
 	\end{frame}
 	
@@ -471,13 +470,8 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4
-			}
-		\end{flushleft}
+		\vspace{0.55cm}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4}
 		
 	\end{frame}
 	
@@ -490,7 +484,7 @@
 			
 			\begin{column}{0.54\textwidth}
 				\centering
-				\includegraphics[width=0.92\linewidth]{figures/fig1_labeled.png}
+				\includegraphics[width=0.83\linewidth]{figures/fig1_labeled.png}
 			\end{column}
 			
 			\begin{column}{0.43\textwidth}
@@ -517,19 +511,14 @@
 			
 		\end{columns}
 		
-		\vspace{0.35em}
+		\vspace{0.2em}
 		
 		\begin{tubox}{Befund \& Signifikanz}
 			Alle drei Länderunterschiede sind statistisch signifikant ($p < 0{,}001$). Dänemark und Österreich verlaufen gleich, Australien ist um ein halbes Jahr verschoben.
 		\end{tubox}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Results und Fig. 1
-			}
-		\end{flushleft}
+		\vspace{0.45cm}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Results und Fig. 1}
 		
 	\end{frame}
 	
@@ -571,7 +560,7 @@
 			
 		\end{columns}
 		
-		\vspace{0.8em}
+		\vspace{0.55em}
 		
 		\onslide<2->
 		\begin{tubox}{Bedeutung des Befunds}
@@ -579,13 +568,8 @@
 		\end{tubox}
 		\onslide<1->
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: \cite{doblhammer2001lifespan}, Results und Discussion
-			}
-		\end{flushleft}
+		\vspace{0.45cm}
+		\framesource{Quelle: \cite{doblhammer2001lifespan}, Results und Discussion}
 		
 	\end{frame}
 	
@@ -629,13 +613,8 @@
 			\end{minipage}
 		\end{center}
 		
-		\vspace{0.4em}
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: \cite{doblhammer2001lifespan}, Discussion und Conclusion
-			}
-		\end{flushleft}
+		\vspace{0.55cm}
+		\framesource{Quelle: \cite{doblhammer2001lifespan}, Discussion und Conclusion}
 		
 	\end{frame}
 	
@@ -643,9 +622,12 @@
 	
 	\bibliographystyle{apalike}
 	
+	\begingroup
+	\showqrfalse
 	\begin{frame}{Literatur}
 		\footnotesize
 		\bibliography{references}
 	\end{frame}
+	\endgroup
 	
 \end{document}
