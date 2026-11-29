@@ -1,4 +1,3 @@
-
 \documentclass[aspectratio=169]{beamer}
 \usetheme{Boadilla}
 
@@ -80,9 +79,29 @@
 	\tikz[baseline=-0.5ex]\draw[->, >=latex, TUGruenDunkel, line width=1.5pt] (0,0) -- (15pt,0);%
 }
 
+% Einheitliche Quellenzeile knapp ueber der Fusszeile unten links
+\newcommand{\framesource}[1]{%
+	\begin{tikzpicture}[remember picture, overlay]
+		\node[anchor=base west, inner sep=0pt, text=gray, font=\tiny]
+			at ([xshift=10.95pt, yshift=0.45cm]current page.south west) {#1};
+	\end{tikzpicture}%
+}
+
+% QR-Code zum Handout (auf Folien 2-12 ueber footline; groesser auf Folie 1)
+\newif\ifshowqr
+\showqrtrue
+
 % Fußzeile ohne Hyperlinks
 \makeatletter
 \setbeamertemplate{footline}{
+	\ifshowqr
+		\begin{tikzpicture}[remember picture, overlay]
+			\node[anchor=south east, inner sep=0pt, align=center] at ([xshift=-0.22cm, yshift=0.40cm]current page.south east) {%
+				\includegraphics[width=1.10cm]{figures/handout_qr.png}\\[-2pt]
+				{\fontsize{5.5}{6}\selectfont\color{TUGrau}Handout}%
+			};
+		\end{tikzpicture}%
+	\fi
 	\leavevmode%
 	\hbox{%
 		\begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
@@ -104,6 +123,12 @@
 	
 	\begin{frame}[plain]
 		\titlepage
+		\begin{tikzpicture}[remember picture, overlay]
+			\node[anchor=south east, inner sep=0pt, align=center] at ([xshift=-0.45cm, yshift=0.35cm]current page.south east) {%
+				\includegraphics[width=2.1cm]{figures/handout_qr.png}\\[-6pt]
+				{\scriptsize\color{TUGrau}Handout}%
+			};
+		\end{tikzpicture}%
 	\end{frame}
 	
 	
@@ -165,18 +190,21 @@
 	\section{Daten \& Datenqualität}
 	
 	% Dänemark
-	\begin{frame}{Daten \& Datenqualität: Dänemark}
+	\begin{frame}[t]{Daten \& Datenqualität: Dänemark}
+		\vspace{0.42cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.34\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/denmark_w3.png}
+				\begin{minipage}[t][4.7cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth]{figures/denmark_w3.png}
+				\end{minipage}
 			\end{column}
 			
 			\begin{column}{0.62\textwidth}
 				
-				{\Large\bfseries Dänemark}
+				{\Large\bfseries\vphantom{Ag}\smash{Dänemark}}
 				
 				\vspace{0.4em}
 				
@@ -199,30 +227,26 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Karte: \cite{tubs2011denmark};
-				Daten: \cite{doblhammer2001lifespan}
-			}
-		\end{flushleft}
+		\framesource{Karte: \cite{tubs2011denmark}; Daten: \cite{doblhammer2001lifespan}}
 		
 	\end{frame}
 	
 	% Österreich
-	\begin{frame}{Daten \& Datenqualität: Österreich}
+	\begin{frame}[t]{Daten \& Datenqualität: Österreich}
+		\vspace{0.42cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.34\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/austria_w3.png}
+				\begin{minipage}[t][4.7cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth]{figures/austria_w3.png}
+				\end{minipage}
 			\end{column}
 			
 			\begin{column}{0.62\textwidth}
 				
-				{\Large\bfseries Österreich}
+				{\Large\bfseries\vphantom{Ag}\smash{Österreich}}
 				
 				\vspace{0.4em}
 				
@@ -245,30 +269,26 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Karte: \cite{tubs2011austria};
-				Daten: \cite{doblhammer2001lifespan}
-			}
-		\end{flushleft}
+		\framesource{Karte: \cite{tubs2011austria}; Daten: \cite{doblhammer2001lifespan}}
 		
 	\end{frame}
 	
 	% Australien
-	\begin{frame}{Daten \& Datenqualität: Australien}
+	\begin{frame}[t]{Daten \& Datenqualität: Australien}
+		\vspace{0.42cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.34\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/australia_w3.png}
+				\begin{minipage}[t][4.7cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth]{figures/australia_w3.png}
+				\end{minipage}
 			\end{column}
 			
 			\begin{column}{0.62\textwidth}
 				
-				{\Large\bfseries Australien}
+				{\Large\bfseries\vphantom{Ag}\smash{Australien}}
 				
 				\vspace{0.4em}
 				
@@ -292,14 +312,7 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Karte: \cite{tubs2011australia};
-				Daten: \cite{doblhammer2001lifespan}
-			}
-		\end{flushleft}
+		\framesource{Karte: \cite{tubs2011australia}; Daten: \cite{doblhammer2001lifespan}}
 		
 	\end{frame}
 	
@@ -307,18 +320,22 @@
 	\section{Hypothesen \& Ausschluss}	
 	
 	% Hypothese 1
-	\begin{frame}{Hypothesen \& Ausschluss}
+	\begin{frame}[t]{Hypothesen \& Ausschluss}
+		\vspace{-0.12cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.50\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/fig2_a_labeled.png}
+				\begin{minipage}[t][6.65cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth,height=6.55cm,keepaspectratio]{figures/fig2_a_labeled.png}
+				\end{minipage}
 			\end{column}
 			
 			\begin{column}{0.46\textwidth}
+				\vspace{0.65cm}
 				
-				\textbf{\large 1. Sterblichkeitsphasen}
+				{\large\bfseries\vphantom{Ag}\smash{1. Sterblichkeitsphasen}}
 				
 				\vspace{0.5em}
 				
@@ -338,24 +355,20 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 2A
-			}
-		\end{flushleft}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 2A}
 		
 	\end{frame}	
 	
 	% Hypothese 2
-	\begin{frame}{Hypothesen \& Ausschluss}
+	\begin{frame}[t]{Hypothesen \& Ausschluss}
+		\vspace{-0.12cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.46\textwidth}
+				\vspace{0.65cm}
 				
-				\textbf{\large 2. Soziale Unterschiede}
+				{\large\bfseries\vphantom{Ag}\smash{2. Soziale Unterschiede}}
 				
 				\vspace{0.5em}
 				
@@ -374,35 +387,35 @@
 			\end{column}
 			
 			\begin{column}{0.50\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/fig3_labeled.png}
+				\begin{minipage}[t][6.65cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth,height=6.55cm,keepaspectratio]{figures/fig3_labeled.png}
+				\end{minipage}
 			\end{column}
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 3
-			}
-		\end{flushleft}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 3}
 		
 	\end{frame}
 	
 	% Hypothese 3
-	\begin{frame}{Hypothesen \& Ausschluss}
+	\begin{frame}[t]{Hypothesen \& Ausschluss}
+		\vspace{-0.12cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.50\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/fig4_labeled.png}
+				\begin{minipage}[t][6.65cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth,height=6.55cm,keepaspectratio]{figures/fig4_labeled.png}
+				\end{minipage}
 			\end{column}
 			
 			\begin{column}{0.46\textwidth}
+				\vspace{0.65cm}
 				
-				\textbf{\large 3. Selektives Überleben}
+				{\large\bfseries\vphantom{Ag}\smash{3. Selektives Überleben}}
 				
 				\vspace{0.5em}
 				
@@ -413,7 +426,6 @@
 				\vspace{0.5em}
 				
 				\onslide<2->
-
 				\textbf{Nein}
 				
 				Die höchste Säuglingssterblichkeit hatten Juni-Geborene. Ihre Sterberate lag 32\,\% über der von Januar-Geborenen.
@@ -423,29 +435,27 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4
-			}
-		\end{flushleft}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4}
 		
 	\end{frame}
 	
 	% Hypothese 4
-	\begin{frame}{Hypothesen \& Ausschluss}
+	\begin{frame}[t]{Hypothesen \& Ausschluss}
+		\vspace{-0.12cm}
 		
-		\begin{columns}[c]
+		\begin{columns}[T]
 			
 			\begin{column}{0.50\textwidth}
-				\centering
-				\includegraphics[width=\linewidth]{figures/fig4_labeled.png}
+				\begin{minipage}[t][6.65cm][c]{\linewidth}
+					\centering
+					\includegraphics[width=\linewidth,height=6.55cm,keepaspectratio]{figures/fig4_labeled.png}
+				\end{minipage}
 			\end{column}
 			
 			\begin{column}{0.46\textwidth}
+				\vspace{0.65cm}
 				
-				\textbf{\large 4. Frühkindliche Schwächung}
+				{\large\bfseries\vphantom{Ag}\smash{4. Frühkindliche Schwächung}}
 				
 				\vspace{0.5em}
 				
@@ -471,13 +481,7 @@
 			
 		\end{columns}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4
-			}
-		\end{flushleft}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Fig. 4}
 		
 	\end{frame}
 	
@@ -490,7 +494,7 @@
 			
 			\begin{column}{0.54\textwidth}
 				\centering
-				\includegraphics[width=0.92\linewidth]{figures/fig1_labeled.png}
+				\includegraphics[width=0.83\linewidth]{figures/fig1_labeled.png}
 			\end{column}
 			
 			\begin{column}{0.43\textwidth}
@@ -517,61 +521,53 @@
 			
 		\end{columns}
 		
-		\vspace{0.35em}
+		\vspace{0.2em}
 		
 		\begin{tubox}{Befund \& Signifikanz}
 			Alle drei Länderunterschiede sind statistisch signifikant ($p < 0{,}001$). Dänemark und Österreich verlaufen gleich, Australien ist um ein halbes Jahr verschoben.
 		\end{tubox}
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Results und Fig. 1
-			}
-		\end{flushleft}
+		\vspace{0.25cm}
+		\framesource{Quelle: Modifiziert nach \cite{doblhammer2001lifespan}, Results und Fig. 1}
 		
 	\end{frame}
 	
 	
 	% Australien und britische Migranten
-	\begin{frame}{Ergebnisse: Der Vergleich mit Australien}
+	\begin{frame}[t]{Ergebnisse: Der Vergleich mit Australien}
+		\vspace{0.15cm}
 		
-		\textbf{\large Warum ist das australische Ergebnis besonders aufschlussreich?}
+		\textbf{\large Warum ist das australische Ergebnis besonders aufschlussreich?}\par
 		
-		\vspace{0.3em}
+		\vspace{0.65em}
 		
-		\begin{columns}[t,onlytextwidth]
-			
-			\begin{column}{0.49\textwidth}
-				
-				\textbf{In Australien Geborene (AU)}
-				
-				\small
-				\begin{itemize}
-					\item Umgekehrtes Muster zur Nordhalbkugel
-					\item April–Juni: $\varnothing$ 78,00 Jahre
-					\item Oktober–Dezember: $\varnothing$ 77,65 Jahre
-				\end{itemize}
-				
-			\end{column}
-			
-			\begin{column}{0.49\textwidth}
-				
-				\textbf{Britische Migranten}
-				
-				\small
-				\begin{itemize}
-					\item Geboren auf der Nordhalbkugel
-					\item März–Mai: $-$0,26 J. vs. AU ($p < 0{,}007$)
-					\item Nov.–Jan.: +0,36 J. vs. AU ($p < 0{,}001$)
-				\end{itemize}
-				
-			\end{column}
-			
-		\end{columns}
+		\noindent\hspace*{\fill}%
+		\begin{minipage}[t]{0.45\textwidth}
+			\textbf{In Australien Geborene (AU)}\par
+			\small
+			\setlength{\leftmargini}{1.05em}
+			\begin{itemize}
+				\setlength{\itemsep}{0.25em}
+				\item Umgekehrtes Muster zur Nordhalbkugel
+				\item April–Juni: $\varnothing$ 78,00 Jahre
+				\item Oktober–Dezember: $\varnothing$ 77,65 Jahre
+			\end{itemize}
+		\end{minipage}%
+		\hspace*{\fill}%
+		\begin{minipage}[t]{0.47\textwidth}
+			\textbf{Britische Migranten}\par
+			\small
+			\setlength{\leftmargini}{1.05em}
+			\begin{itemize}
+				\setlength{\itemsep}{0.25em}
+				\item Geboren auf der Nordhalbkugel
+				\item März–Mai: $-$0,26 J. vs. AU ($p < 0{,}007$)
+				\item Nov.–Jan.: +0,36 J. vs. AU ($p < 0{,}001$)
+			\end{itemize}
+		\end{minipage}%
+		\hspace*{\fill}
 		
-		\vspace{0.8em}
+		\vspace{0.85em}
 		
 		\onslide<2->
 		\begin{tubox}{Bedeutung des Befunds}
@@ -579,63 +575,53 @@
 		\end{tubox}
 		\onslide<1->
 		
-		\vfill
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: \cite{doblhammer2001lifespan}, Results und Discussion
-			}
-		\end{flushleft}
+		\framesource{Quelle: \cite{doblhammer2001lifespan}, Results und Discussion}
 		
 	\end{frame}
 	
 	
 	\section{Fazit}
 	
-	\begin{frame}{Fazit}
+	\begin{frame}[t]{Fazit}
+		\vspace{0.20cm}
 		
-		\begin{center}
-			{\Large\bfseries\color{TUGruenDunkel}
-				Der Geburtsmonat beeinflusst die Lebenserwartung –
-				aber warum?}
-		\end{center}
+		{\large\bfseries\color{TUGruenDunkel}
+			Der Geburtsmonat beeinflusst die Lebenserwartung – aber warum?\par}
 		
-		\vspace{0.6em}
+		\vspace{0.85em}
 		
-		\textbf{Zentrale Erkenntnis}
-		\begin{itemize}
-			\item Jahreszeitliche Bedingungen rund um die Geburt stehen mit der späteren Lebenserwartung in Zusammenhang.
-			\item Besonders pränatale und frühkindliche Einflüsse gelten als plausible Erklärung.
-		\end{itemize}
+		\noindent\hspace*{\fill}%
+		\begin{minipage}[t]{0.44\textwidth}
+			\textbf{Zentrale Erkenntnis}\par
+			\small
+			\setlength{\leftmargini}{1.05em}
+			\begin{itemize}
+				\setlength{\itemsep}{0.25em}
+				\item Jahreszeitliche Bedingungen rund um die Geburt stehen mit der späteren Lebenserwartung in Zusammenhang.
+				\item Besonders pränatale und frühkindliche Einflüsse gelten als plausible Erklärung.
+			\end{itemize}
+		\end{minipage}%
+		\hspace*{\fill}%
+		\begin{minipage}[t]{0.40\textwidth}
+			\textbf{Einordnung der Studie}\par
+			\small
+			\setlength{\leftmargini}{1.05em}
+			\begin{itemize}
+				\setlength{\itemsep}{0.25em}
+				\item Kein direkter Kausalnachweis
+				\item Zusammenhang bei jüngeren Geburtsjahrgängen schwächer
+				\item Geburtsmonat allein erlaubt keine Vorhersage für einzelne Menschen
+			\end{itemize}
+		\end{minipage}%
+		\hspace*{\fill}
 		
-		\vspace{0.4em}
+		\vspace{0.95em}
 		
-		\textbf{Einordnung der Studie}
-		\begin{itemize}
-			\item Kein direkter Kausalnachweis
-			\item Zusammenhang bei jüngeren Geburtsjahrgängen schwächer
-			\item Geburtsmonat allein erlaubt keine Vorhersage für einzelne Menschen
-		\end{itemize}
+		\begin{tubox}{Kernaussage}
+			Nicht der Geburtsmonat selbst, sondern die Umweltbedingungen zu Beginn des Lebens könnten langfristig entscheidend sein.
+		\end{tubox}
 		
-		\vfill
-		
-		\begin{center}
-			\begin{minipage}{0.9\textwidth}
-				\centering
-				\large\bfseries
-				Nicht der Geburtsmonat selbst, sondern die
-				Umweltbedingungen zu Beginn des Lebens könnten
-				langfristig entscheidend sein.
-			\end{minipage}
-		\end{center}
-		
-		\vspace{0.4em}
-		
-		\begin{flushleft}
-			\tiny\textcolor{gray}{
-				Quelle: \cite{doblhammer2001lifespan}, Discussion und Conclusion
-			}
-		\end{flushleft}
+		\framesource{Quelle: \cite{doblhammer2001lifespan}, Discussion und Conclusion}
 		
 	\end{frame}
 	
@@ -643,9 +629,12 @@
 	
 	\bibliographystyle{apalike}
 	
+	\begingroup
+	\showqrfalse
 	\begin{frame}{Literatur}
 		\footnotesize
 		\bibliography{references}
 	\end{frame}
+	\endgroup
 	
 \end{document}
